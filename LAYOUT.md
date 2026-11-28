@@ -59,7 +59,7 @@ or bare tool, batteries that fit, a department's filters from its products' own 
 ## Checks
 
 <!-- CHECKS:START -->
-(none yet)
+28 Nov 2026, dev (http://localhost:9181): the full fast-check suite TOTAL 0 after fixes (ring, card-edge, corner, circle, contrast, cart, currency, box, i18n, text-col, shape, underline, variant; the first run found the theme switcher's note and the deals band on the light footer and band, the spotlight scrim's square corners, a ring on a hovered card around a focused Compare tick, and a spec key read as an English word); hover-contrast-check TOTAL 0 on 7 pages, light and dark.
 <!-- CHECKS:END -->
 
 ## Releases
