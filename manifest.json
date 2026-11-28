@@ -1,0 +1,10 @@
+{
+  "deploy_server": "https://layouts.selldone.com",
+  "deploy_path": "",
+  "package": "toolshed-home-hardware",
+  "name": "Toolshed Home Hardware",
+  "version": "1.0.0",
+  "storefront": true,
+  "backoffice": false,
+  "description": "A friendly home and yard hardware Layout. A light utility strip with the pickup point and door delivery read from the shop's own settings, order tracking, help and the language and currency; a header with the wordmark, a Departments sheet, a rounded search with live suggestions, saved tools, the account and the cart; a row of departments with Deals and Guides. The home page opens on a rounded photo hero with the headline and department chips, then every department in two even rows, pickup, delivery and cash on delivery cards from the live settings, a deals carousel, kits or bare tools in tabs, two department spotlights, new arrivals, brands and guides. Soft cards show the saving, a heart, one key specification, the price, a full-width Add and a Compare tick. Department pages filter with pills built from the tools' real specification; the product page sets the gallery beside at-a-glance tiles, the kit note and the ways to get it, with the description, specifications, what is in the box and reviews as accordions, and the batteries that fit a bare tool. Workwear blue by default, with Shed teal, Rust, Graphite or a custom colour, in light or dark mode. Manrope over Nunito Sans with soft 20 px panels. English and Arabic (right to left)."
+}

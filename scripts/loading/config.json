@@ -1,0 +1,16 @@
+{
+ "name": "Toolino",
+ "art": "none",
+ "bg": "#ffffff",
+ "ink": "#1c222b",
+ "muted": "#575e69",
+ "accent": "#2457a6",
+ "line": "#d6e0f1",
+ "serif": "Manrope:wght@800",
+ "sans": "Nunito+Sans:wght@700",
+ "serifCss": "\"Manrope\",system-ui,sans-serif",
+ "sansCss": "\"Nunito Sans\",system-ui,sans-serif",
+ "nameWeight": 800,
+ "nameTracking": "-.02em",
+ "nameLower": true
+}
