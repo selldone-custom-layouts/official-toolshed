@@ -10,7 +10,7 @@ An AI coding agent (for example **Claude Code** or **OpenAI Codex**) can set Too
 | Your shop's **OAuth client id**, set up for the shop | Shopper sign-in. Without it, sign-in leaves for Selldone and shows an error. **Do this first.** | Shop dashboard (the shop's login / OAuth client settings), or the Selldone MCP connector (`selldone_shop_client_list`, `selldone_shop_client_create`) |
 | Your shop's **handle** (the name in `name.myselldone.com`) and **shop id** | The agent uses them in `.env` and when attaching | Shop dashboard |
 | Your shop's title and address | The title is drawn as the wordmark (with a capital first letter) and opens the hero; the city from your address sits under the wordmark | Shop dashboard |
-| Your theme | One file for the colours | You choose: a palette (`workwear`, `teal`, `rust`, `graphite`) or a brand colour `#RRGGBB`, and light or dark. The whole page takes the colour's family, not only the buttons |
+| Your theme | One file for the colours | You choose: a palette (`signal`, `charcoal`, `cobalt`, `pine`) or a brand colour `#RRGGBB`, and light or dark. The whole page takes the colour's family, not only the buttons |
 | A domain to try it on | Toolshed goes live on one domain first; the whole shop only when you say | A domain of your shop, for example `shop.example.com` (see [Go Live](Go-Live)) |
 | A GitHub account | Your own copy (fork) of this repository | [github.com](https://github.com) |
 | A computer with **Git**, **Node.js 22.15 or newer**, **Python 3** (as `python`) and **Bash** (Git Bash on Windows) | Building and packaging | — |
@@ -38,7 +38,7 @@ My shop handle: {SHOP_HANDLE}        (as in {SHOP_HANDLE}.myselldone.com)
 My shop id: {SHOP_ID}
 My GitHub account: {GITHUB_USER}
 New Layout package name (lowercase, permanent, unique to me): {PACKAGE}   e.g. myshop-classic
-My theme: {THEME}   e.g. palette "workwear", light   or   brandColor "#F5C400", dark
+My theme: {THEME}   e.g. palette "signal", light   or   brandColor "#F5C400", dark
 Where it goes live first: {DOMAIN}   one domain of my shop, e.g. shop.example.com
 (The whole shop only when I say so.)
 Playwright on this computer: {PLAYWRIGHT}   the folder that holds node_modules/playwright
@@ -130,9 +130,9 @@ login modes). Do not place real orders. Run browser checks one at a time.
 
 ## 4. Check the result yourself
 
-- Open your domain. You should see a dark top bar with your opening hours and the way to pay, a white header with your shop's title as a centred serif wordmark and your city under it, then the hero: your shop's name and the hero's line (the skin's words) beside the hero photo running to the window's edge, a framed photo across the seam and your three most-ordered collections on the photo's dark corner. Then "<shop> in numbers" on a soft tint band. Not Selldone's default home.
+- Open your domain. You should see the light utility strip (the pickup point and door delivery only when your shop offers them), the header with your shop's title as the wordmark, the Departments button, the rounded search and the Cart pill, then the home: the rounded photo hero with your busiest departments as chips, your departments in two rows, the pickup, delivery and payment cards and your products as soft cards.
 - If you picked another palette or a brand colour, the bands, plates, the top bar and the footer take its hue too, not only the buttons.
-- Tap **Add to bag** on a card: it becomes "− 1 +" in place, and the bag's count goes up.
+- Tap **Add to cart** on a card: it becomes "− 1 +" in place, and the cart's count and total in the header go up.
 - Tap the account, then Sign in: the sign-in sheet opens with your shop's own ways in. It should never end on an error page at Selldone.
 - Open the bag from the header, then Checkout: the step pills, your delivery ways as cards, and their time windows.
 - A product sitting on a white or coloured square inside its plate is a photo with its own ground: use a cut-out (see [Shop Requirements](Shop-Requirements#products)).

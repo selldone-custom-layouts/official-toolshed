@@ -180,8 +180,7 @@ html.ly-dark .ly, html.ly-dark.ly { --sh-plate: color-mix(in oklab, var(--ly-tin
 
 /* ── the soft card ── */
 .ly .pc.sh-card { transition: none; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 14px; border-radius: var(--ly-r-pn); background: var(--ly-paper); box-shadow: inset 0 0 0 1px var(--ly-line); container-type: inline-size; min-width: 0; }
-/* hover = colour only: the card's ring and the name take the colour */
-.ly .pc.sh-card:hover { box-shadow: inset 0 0 0 1.5px var(--ly-act); }
+/* hover = colour only: the name takes the colour (a ring on the card would be a second ring around a focused Compare tick) */
 .ly .pc.sh-card:hover .sh-card-t a { color: var(--ly-act-text); }
 .ly .sh-card-plate { position: relative; }
 .ly .sh-card-plate .sh-pic { border-radius: var(--ly-r-in); padding: 10px; }
@@ -272,3 +271,4 @@ html.ly-dark .ly, html.ly-dark.ly { --sh-plate: color-mix(in oklab, var(--ly-tin
 /* the page's ground is the Layout's paper: Selldone paints the app with the shop theme's own background (a beige on
    Toolino), which showed in the margins above the footer */
 html .v-application:has(.ly-hdrwrap) { background: var(--ly-paper); }
+.ly .sh-foot .ts-pal__note { color: var(--ly-muted) !important; }

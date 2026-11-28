@@ -21,9 +21,9 @@ Ink, muted words and field edges are then walked until they reach their contrast
 
 ## Toolshed's colours
 
-Toolshed paints every action with **one colour**, Workwear blue `#2457a6` (white words 7.03:1) on every button, chosen state and link; on the dark top bar and footer the family's light shade (`--ly-act-dk`, `#75abff`) marks the hover. The Workwear blue family is built from the seed `#2457a6`.
+Toolshed paints every action with **one colour**, Workwear blue `#2457a6` (white words 7.03:1) on every button, chosen state and link. The Workwear blue family is built from the seed `#2457a6`.
 
-Around it, in the light mode: a white page `#ffffff` with soft tint bands and cards `#f7faff`, plates `#edf4ff`, a deeper tint `#d8e7ff`, near-black ink `#1c222b`, muted words `#575e69`, lines `#d6e0f1`; a dark top bar and footer in the family's darkest shade `#152030` with words `#f2f7ff`. These are the Workwear blue values: with another palette or a custom colour every one of them takes that colour's hue. In the dark mode, the family's night: the page and header `#0c1015`, bands and fields `#11151b`, cards `#171c24`, plates `#1b2433`, words `#eaf1fb`, muted words `#b6becb`, lines `#282e38`, the top bar and footer `#040b18`, the action colour `#386bbc` with white words and links `#80b2ff`. Every colour is a token (`--ly-…`): `style/ly-skin.gen.scss` holds the brand palette's values (`:root` is light, `html.ly-dark` is dark) and `ly-family.ts` rewrites them for the palette on the page.
+Around it, in the light mode: a white page `#ffffff` with soft tint bands `#f7faff`, plates `#edf4ff`, a deeper tint `#d8e7ff`, near-black ink `#1c222b`, muted words `#575e69`, lines `#d6e0f1`. The footer is light too. These are the Workwear blue values: with another palette or a custom colour every one of them takes that colour's hue. In the dark mode, the family's night: cards and fields `#171c24`, bands `#11151b`, plates `#1b2433`, ink `#eaf1fb`, muted words `#b6becb`, the action colour `#386bbc` with links in `#80b2ff`.
 
 The mode from the settings file (light by default) is painted before the first paint on every shop, so the other mode never flashes.
 
@@ -49,7 +49,7 @@ The visitor switcher is a **showcase** feature. With `themeSwitcher: "showcase"`
 
 ```ts
 export const THEME_SETTINGS: ThemeSettings = {
-  palette: "workwear",            // one of `workwear`, `teal`, `rust`, `graphite`
+  palette: "signal",            // one of `signal`, `charcoal`, `cobalt`, `pine`
   // brandColor: "#F5C400",  // any colour; replaces palette (the whole page takes its family)
   mode: "light",             // "light" | "dark"
   themeSwitcher: "showcase", // "showcase" | "on" (your visitors get it) | "off"
@@ -59,7 +59,7 @@ export const THEME_SETTINGS: ThemeSettings = {
 
 | Setting | Allowed values |
 | --- | --- |
-| `palette` | `workwear`, `teal`, `rust`, `graphite` (`workwear` is the brand and the default) |
+| `palette` | `signal`, `charcoal`, `cobalt`, `pine` (`signal` is the brand and the default) |
 | `brandColor` | any `"#RRGGBB"`; when set it replaces `palette`, and the whole page (bands, plates, lines, words, the dark bars) takes this colour's family |
 | `mode` | `"light"` (white and the soft tint; the default) or `"dark"` (the family's night) |
 | `themeSwitcher` | `"showcase"` (the visitor switcher shows only on the Layout's own showcase shops; the default), `"on"` (your visitors get the Theme row in the footer), `"off"` |
@@ -79,7 +79,7 @@ Change only these lines; leave the rest of the file as it is.
 | "Make it dark" | `mode: "dark"` |
 | "Let visitors switch themes" | `themeSwitcher: "on"` |
 | "Remove the switcher" | `themeSwitcher: "off"` (on your own shop it is already hidden with `"showcase"`) |
-| "Go back to the original colours" | remove `brandColor`, set `palette: "workwear", mode: "light"` |
+| "Go back to the original colours" | remove `brandColor`, set `palette: "signal", mode: "light"` |
 
 Then build and upload a new version and put it live:
 
@@ -110,11 +110,11 @@ Run these from the repository root after a theme change. They need Playwright; s
    PAGES="home=/,category=/<a category>,product=/product/<id>" \
      node components/theme-switcher/tools/contrast-audit.cjs https://<your shop> ".pr .ftr"
    ```
-   To test one palette and mode, add `STORAGE='{"toolshed-theme":"{\"palette\":\"workwear\",\"mode\":\"dark\"}"}'` (this works where the switcher is shown).
+   To test one palette and mode, add `STORAGE='{"toolshed-theme":"{\"palette\":\"signal\",\"mode\":\"dark\"}"}'` (this works where the switcher is shown).
 2. **Bag drawer, bag page and address sheet.** It must print `TOTAL 0`. It fills a bag in the browser only and blocks every order request. The palette argument is a palette id, or `custom:#rrggbb` for a custom colour:
    ```sh
    SHOP=<your shop's xapi name> STORAGE_KEY=toolshed-theme WAIT=".pr .ftr" CART=".bag-btn" \
-     node components/theme-switcher/tools/cart-audit.cjs https://<your shop> workwear light
+     node components/theme-switcher/tools/cart-audit.cjs https://<your shop> signal light
    ```
 3. **Underlines, boxes and shapes.** No line under any word or icon (a post's own links aside), at rest or on hover; photos never on words, icon rows aligned; every edge a circle, 8 px or 4 px, focus keeping its shape, nothing past the window. Each must print `TOTAL 0`:
    ```sh

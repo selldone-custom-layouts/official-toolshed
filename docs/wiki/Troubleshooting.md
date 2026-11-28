@@ -94,7 +94,7 @@ That is by design: the top bar's hours, way to pay and pickup street (and the ph
 
 ## On a very wide screen (or zoomed out) the page looks like a strip
 
-From 1.0.1 Toolshed draws one page frame, 1920 px wide and centred: every photo that runs to an edge (the hero's, How ordering works, the journal, the photo band, a collection's title band) stops at the frame's edge, so the hero and the sections below share the same left and right edges, and the content column grows a little (up to 1600 px) on big screens. Wider than the frame, the sides show the page's own ground. Nothing is sized from the window, so text never squeezes into a thin column. If you see a strip with a full-width hero, the shop still runs 1.0.0: attach 1.0.1 or newer ([Go Live](Go-Live)).
+Toolshed draws one page frame, 1920 px wide and centred: every photo that runs to an edge (the hero's, How ordering works, the journal, the photo band, a collection's title band) stops at the frame's edge, so the hero and the sections below share the same left and right edges, and the content column grows a little (up to 1600 px) on big screens. Wider than the frame, the sides show the page's own ground. Nothing is sized from the window, so text never squeezes into a thin column. If you see a strip with a full-width hero, the page is not Toolshed's: check the version attached to the domain ([Go Live](Go-Live)).
 
 ## A loading picture stays for a moment after the page is ready
 
@@ -193,11 +193,11 @@ Selldone's storefront history contains Selldone's **public** Mapbox browser key 
 
 ## A word stays in English after picking another language
 
-If it is your shop's data (a product, collection, unit, pros, spec or article), translate it in the Selldone dashboard. If Toolshed writes it, it is a string not yet wrapped in `t()`: wrap it with a new `toolshed.…` key, add the key to `ly.en.ts` and to each `toolshed.<code>.ts` (Arabic: `ly.ar.ts`), then build and release. See [Customize](Customize#languages).
+If it is your shop's data (a product, collection, unit, pros, spec or article), translate it in the Selldone dashboard. If Toolshed writes it, it is a string not yet wrapped in `t()`: wrap it with a new `depot.…` key, add the key to `ly.en.ts` and to each `depot.<code>.ts` (Arabic: `ly.ar.ts`), then build and release. See [Customize](Customize#languages).
 
 ## I can't see the Arabic pages on my dev server
 
-The language list is the shop's own. If your shop sells in English only, set `localStorage["toolshed-dev-languages"] = "ar"` in the browser's console on the dev server and reload: Arabic is then offered in the language and currency pill (dev build only).
+The language list is the shop's own. If your shop sells in English only, set `localStorage["depot-dev-languages"] = "ar"` in the browser's console on the dev server and reload: Arabic is then offered in the language and currency pill (dev build only).
 
 ## A red "429 Too Many Attempts" message, or a page that stays empty
 

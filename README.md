@@ -11,8 +11,8 @@
 
 <p align="center">
   <a href="https://toolshed.selldone.shop"><img src="https://img.shields.io/badge/live%20shop-toolshed.selldone.shop-2457A6?style=flat-square" alt="Live shop"></a>
-  <a href="https://github.com/selldone-custom-layouts/official-toolshed/wiki"><img src="https://img.shields.io/badge/docs-wiki-152030?style=flat-square" alt="Wiki"></a>
-  <a href="https://github.com/selldone-custom-layouts/official-toolshed/wiki/Install-with-AI"><img src="https://img.shields.io/badge/set%20up-with%20AI-E8F1FF?style=flat-square" alt="Set up with AI"></a>
+  <a href="https://github.com/selldone-custom-layouts/official-toolshed/wiki"><img src="https://img.shields.io/badge/docs-wiki-1C222B?style=flat-square" alt="Wiki"></a>
+  <a href="https://github.com/selldone-custom-layouts/official-toolshed/wiki/Install-with-AI"><img src="https://img.shields.io/badge/set%20up-with%20AI-E6EEFA?style=flat-square" alt="Set up with AI"></a>
   <img src="https://img.shields.io/badge/Selldone-Layout-2B2F7A?style=flat-square" alt="Selldone Layout">
   <img src="https://img.shields.io/badge/Vue-3-1fc8a9?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue 3">
   <img src="https://img.shields.io/badge/languages-en%20·%20ar-26333A?style=flat-square" alt="Languages">
@@ -30,10 +30,10 @@
 
 ## What it is
 
-**Toolshed Home Hardware** — A friendly home and yard hardware store: the pickup point in the header, a Departments sheet, a rounded photo hero with department chips, service cards from live settings, deal and new-in carousels, kit or bare tool tabs, soft cards with one key spec and a full-width Add, pill filters from the real specification and a product page with at-a-glance tiles and accordions.
+**Toolshed Home Hardware** — A friendly home and yard hardware store: the pickup point in the header, a Departments sheet, a rounded photo hero with department chips, pickup, delivery and cash on delivery cards from the live settings, deal and new-in carousels, kit or bare tool tabs, department spotlights, soft cards with one key spec and a full-width Add, pill filters from the real specification, a product page with a buy box that reads the shop's ways, compare and the whole checkout.
 
-- **one colour family**: the palette's hue gives every ground (the white page, its soft tint bands, the plates, the lines, the words, the dark top bar and footer) and the one action colour (Workwear blue `#2457a6` by default), so a palette or a custom colour re-tints the whole page;
-- Manrope for headings, the wordmark and numbers set large, over Nunito Sans for reading, buttons and the nav;
+- **one colour family**: the palette's hue gives every ground (the white page, its soft tint bands, the plates, the lines, the words, the tint strip and footer) and the one action colour (Workwear blue `#2457a6` by default), so a palette or a custom colour re-tints the whole page;
+- Manrope for headings, the wordmark and prices, over Nunito Sans for reading, buttons and the nav, in sentence case;
 - **one shape language**: circles for round things, 20 px panels and photos, 12 px inner parts; square only where a band meets the window's edge; focus rings inside the box, one per control;
 - photography in every slot (the shop's own photos, with designed fallbacks drawn from the shop's own products);
 - flat buttons, hover changes the colour only, no line under any word or icon;
@@ -48,8 +48,15 @@ Everything is read live from the shop: its title (drawn as the wordmark), collec
 
 | # | Section | Variant | What it shows |
 | --- | --- | --- | --- |
-| 1 | `hero` | `split` | The shop's name and line on the left; the counter photo bleeding to the right edge of the frame, a framed inset across the seam with the best seller, the three most-ordered collections set large on the photo's dark corner (from Pralino). |
-| 2 | `journal` | `photo` | The four newest posts beside a tall photo with the big word 'Journal' (from Pralino; best last). |
+| 1 | `ts-hero` | `rounded` | The photo in a rounded frame beside the headline on the tint panel, Shop all tools (and See the deals while offers run) and the busiest departments as chips. No search box on the photo: the header searches. |
+| 2 | `ts-depts` | `plates` | Every department with tools in two even rows, its own image on a round plate. |
+| 3 | `ts-ways` | `cards` | The pickup point, door delivery and cash on delivery as cards from the live settings, on the tint band. |
+| 4 | `ts-deals` | `deals` | Deals on now: the live offers in a carousel, biggest saving first; only with live offers. |
+| 5 | `ts-kitbare` | `tabs` | Kit or bare tool? Tool kits and Bare tools in two tabs, read only from the products' own spec. |
+| 6 | `ts-spots` | `two` | The two best-selling departments: the department's photo beside its four best sellers. |
+| 7 | `ts-new` | `new` | New in: the newest tools in a carousel. |
+| 8 | `ts-brands` | `tiles` | The products' brands, each with its best seller. |
+| 9 | `ts-guides` | `magazine` | The four newest posts as a magazine grid (Selldone's demo posts left out). |
 
 A section the shop has no data for hides itself; tint bands alternate with white.
 
@@ -81,7 +88,7 @@ Not released yet. Before the first upload: `scripts/release.sh` step 5b (the pro
 | promo-pickup | `skins/toolshed/photos/promo-pickup.webp` | 1280 × 720 | yes |
 | promo-delivery | `skins/toolshed/photos/promo-delivery.webp` | 1280 × 720 | yes |
 | about | `skins/toolshed/photos/about.webp` | 1440 × 960 | yes |
-| each collection | `skins/toolshed/photos/col-<slug of its title>.webp` | 1040 × 780 | 10 file(s); a collection without one shows its best sellers on a plate |
+| each collection | `skins/toolshed/photos/col-<slug of its title>.webp` | 1040 × 780 | 10 file(s); the department spotlights and heads; a department without one shows its own image on its plate |
 
 ## Use it on your shop
 

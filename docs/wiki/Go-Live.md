@@ -61,7 +61,7 @@ If `/` shows a Page Builder landing page while `/shop` shows the Layout, the Hom
 Open the address **without a query** (a query shows the catalogue instead of the home). Then:
 
 - the page source's `window.sdShopLayout` → `"saved"` block names your package and the new version;
-- the header shows the dark top bar and, under it, the white header with your shop's title as the centred serif wordmark and your city under it; the home starts with the hero (your shop's name and the hero's line (the skin's words) beside the hero photo running to the window's edge), then "<shop> in numbers" on a soft tint band;
+- the header shows the light utility strip (the pickup point and door delivery only when your shop offers them) and, under it, the house mark, your shop's wordmark, the Departments button, the rounded search, saved tools, the account and the Cart pill, then the row of departments with Deals and Guides;
 - no blank page and no flash of an old design;
 - Sign in opens the sign-in sheet with your shop's own ways in;
 - the bag drawer opens from the header, and the checkout lists your delivery ways and their windows;
@@ -71,7 +71,7 @@ A headless browser that opens a `/product/` link directly gets Selldone's SEO pa
 
 ## 5. Your own loading screen
 
-While Selldone loads the storefront it shows a loading screen. Toolshed comes with its own, in the same classic look, so the first thing a visitor sees already belongs to the shop: a white ground, a fine ring in the action colour that turns, the skin's line art drawing itself inside it, and your brand under it: your logo, or your shop's name and its sub line set exactly as the header draws them (Manrope over a line of Nunito Sans capitals), so the loader hands over to the header without a jump. Only the ring and the line art move; the brand never does, so any logo or name works. There is no made-up percentage; with reduced motion it is a still frame; it fades out when Selldone posts `selldone-app-loaded`.
+While Selldone loads the storefront it shows a loading screen. Toolshed comes with its own, in Toolshed's colours and type, so the first thing a visitor sees already belongs to the shop: a white ground, a fine ring in the action colour that turns, the skin's line art drawing itself inside it, and your brand under it: your logo, or your shop's name and its sub line set exactly as the header draws them (Manrope over a line of Nunito Sans capitals), so the loader hands over to the header without a jump. Only the ring and the line art move; the brand never does, so any logo or name works. There is no made-up percentage; with reduced motion it is a still frame; it fades out when Selldone posts `selldone-app-loaded`.
 
 ![Toolshed's loading screen](https://raw.githubusercontent.com/selldone-custom-layouts/official-toolshed/main/docs/screenshots/loading.png)
 

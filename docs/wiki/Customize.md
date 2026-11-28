@@ -4,7 +4,7 @@ Toolshed's design lives in its own components and style sheets. Selldone's comme
 
 ## The name and the wordmark
 
-The wordmark is your **shop's title**, read live. `components/ly/LyLogo.vue` draws it in Manrope with its first letter in capitals, and your shop's **city** (from its address, else the pickup point's) in small spaced capitals under it; a long title steps the size down so it never leaves the header. The hero's first line, the footer's name, the copyright, the page titles and the messages use the same title. Rename the shop in Selldone and the Layout follows.
+The wordmark is your **shop's title**, read live. `components/ly/LyLogo.vue` draws it in Manrope in lower case, and your shop's **city** (from its address, else the pickup point's) in small spaced capitals under it; a long title steps the size down so it never leaves the header. The hero's first line, the footer's name, the copyright, the page titles and the messages use the same title. Rename the shop in Selldone and the Layout follows.
 
 `components/kalio/kalio-brand.ts`: `BRAND.name = null` keeps the shop's title. A string there replaces it everywhere the storefront names the shop.
 
@@ -19,44 +19,41 @@ One file: `components/ly/ly-theme.settings.ts`. See [Theme and colours](Theme-an
 | What | Where |
 | --- | --- |
 | Fonts (Manrope for headings, the wordmark and numbers set large; Nunito Sans for text, buttons and the nav; Material Symbols Rounded only for Selldone's own parts and the shared pieces; an Arabic face only when Arabic is picked) | `components/kalio/kalio-fonts.ts` |
-| Icons (inline line icons, one stroke width) and the seven line drawings (under the names croissant, macaron, cupcake, cake, tart, cookie and whisk; a skin draws its own) | `components/ly/ly-icons.ts`, drawn by `LyIcon.vue` and `LyArt.vue` |
+| Icons (inline line icons, one stroke width) and the seven line drawings (under the base's names croissant, macaron, cupcake, cake, tart, cookie and whisk) | `components/ly/ly-icons.ts`, drawn by `LyIcon.vue` and `LyArt.vue`. Toolshed draws tools under those names (the empty cart, About's three panels, Contact's cards): the end of `ly-icons.ts` maps them to the wrench, battery, box, bolt, truck, cash and order icons, drawn four times larger |
 | Type and shape tokens, and the brand palette's colours for the first paint (light in `:root`, dark in `html.ly-dark`), all generated from the skin | `style/ly-skin.gen.scss`, every name `--ly-…` |
 | Every colour after the first paint: the grounds, plates, lines, words, the dark top bar and footer of the palette on the page | `components/ly/ly-family.ts`, written inline on `<html>` |
 | "Bag" instead of basket in Selldone's own English strings | `components/kalio/kalio-brand.ts` (`bagWords()`) |
-| Toolshed's own words (every one through `t("toolshed.…", "English")`) | the components; the English in `components/kalio/i18n/ly.en.ts`, Arabic in `ly.ar.ts` (see [Languages](#languages)) |
+| Toolshed's own words (every one through `t("depot.…", "English")`) | the components; the English in `components/kalio/i18n/ly.en.ts`, Arabic in `ly.ar.ts` (see [Languages](#languages)) |
 
 ## Photos
 
 | Picture | Where it comes from |
 | --- | --- |
-| Products on every card, the quick view, the product page, the bag and Today's selection | each product's main photo, a transparent cut-out (PNG or WebP); more photos make the gallery |
-| Collections in Shop ⌄ | the collection's best seller's cut-out; the feature card shows the photo of the most-ordered collection that has one |
-| Collection photos: the home's photo rows and gallery, the collection page's title band, the strip under a collection, About | `skins/toolshed/photos/col-<slug of its title>.webp` when the Layout has it, else its best sellers on a plate |
-| The photo slots: the hero (two), About, How ordering works, the offer card, the photo band, the journal, the footer's texture | `skins/toolshed/photos/<slot>.webp` when the Layout has it, else the slot's designed fallback (`components/ly/LyPhoto.vue`, `LyCuts.vue`) |
+| Products on every card, the quick view, the product page, the bag and the carousels | each product's main photo, a transparent cut-out (PNG or WebP); more photos make the gallery |
+| Departments in the Departments sheet, the home's two rows and the phone menu | the department's own image, else its best seller's cut-out |
+| Department photos: the home's two spotlights and the department page's head | `skins/toolshed/photos/col-<slug of its title>.webp` when the Layout has it, else its best sellers on a plate |
+| The photo slots: the hero (wide and square), the pickup and delivery cards, About | `skins/toolshed/photos/<slot>.webp` when the Layout has it, else the slot's designed fallback (`components/ly/LyPhoto.vue`, `LyCuts.vue`) |
 | The journal and each post | each article's cover image |
 | Contact | a static map of the shop's location (Selldone's map service: the dark style in dark mode, the street style in light) with the shop's pin |
 
 Product pictures are changed in the Selldone dashboard, not in the code. The cut-outs matter: the Layout sets every product on a tinted plate, and a photo with its own ground shows as a square. See [Shop Requirements](Shop-Requirements#products).
 
-The repository's 14 photos (the eight slots and six collection photos) were made for Toolino. Photos generated with Magnific (Freepik) for Toolino under the owner's Premium plan.
+The repository's 15 photos (the five slots and ten department photos) were made for Toolino. Photos generated with Magnific (Freepik) for Toolino under the owner's Premium plan.
 
 ### The photo slots
 
 | Slot | File in `skins/toolshed/photos/` | Size | Without the file |
 | --- | --- | --- | --- |
-| The hero's hero photo (it runs to the window's edge; the three most-ordered collections sit on its dark corner) | `hero-back.webp` | 2000 × 1250 | the best sellers of the three most-ordered collections as cut-outs, or the deep family surface with a line drawing |
-| The hero's framed photo across the seam | `hero-inset.webp` | 900 × 1100 | the most-ordered collection's second best seller as a cut-out |
-| About (the home and the top of the About page) | `about.webp` | 1200 × 800 | up to five pieces, one per collection, spread across the surface |
-| How ordering works | `how.webp` | 1200 × 1500 | the family tint with a line drawing |
-| The offer card (deep; its words at the foot) | `offer.webp` | 900 × 1350 | the piece with the biggest saving, as a cut-out |
-| The photo band (deep) | `parallax.webp` | 2400 × 1100 | the best seller of each collection in a row (up to five) |
-| The journal ("Journal" over it) | `journal.webp` | 1200 × 1400 | the family tint with a line drawing |
-| The footer's texture | `footer.webp` | 2400 × 900 | the plain family dark |
-| Each collection's photo | `col-<slug>.webp` | 1400 × 1050 | its best sellers on a plate |
+| The hero (the rounded frame beside the words) | `hero.webp` | 2400 × 1029 | the best seller as a cut-out on the family plate |
+| The hero on a phone (square, above the words) | `hero-sq.webp` | 900 × 900 | the wide hero, cropped |
+| The pickup card on the home | `promo-pickup.webp` | 1280 × 720 | the card without its photo (its round icon) |
+| The delivery card on the home | `promo-delivery.webp` | 1280 × 720 | the card without its photo (its round icon) |
+| About (the top of the About page) | `about.webp` | 1440 × 960 | up to five pieces, one per department, spread across the surface |
+| Each department's photo (the spotlights, the department page's head) | `col-<slug>.webp` | 1040 × 780 | its own image on a plate |
 
 `<slug>` is made from the collection's title: lower case, `&` as "and", every other run of signs a hyphen ("Board & Card Games" → `board-and-card-games`). The collection's address name in Selldone is tried too. The repository ships the skin's collection photos (`col-batteries-chargers`, `col-clamps-workholding`, `col-drill-bits-hole-saws`, `col-drills-drivers`, `col-measuring-layout`, `col-pliers-cutters`, `col-sanders-grinders`, `col-saws`, `col-screwdrivers-bits`, `col-wrenches-sockets`); a collection whose title and address name match none of them shows its plate. To add a photo:
 
-1. Make it at the exact size, as WebP, with the exact name. No words, logos, price tags or people on it, and no product cut by the edge. Where the Layout's words sit over the photo (the hero's dark corner, the offer card's foot, the journal's word), leave that part calm and plain.
+1. Make it at the exact size, as WebP, with the exact name. No words, logos, price tags or people on it, and no product cut by the edge. Where the Layout's words sit over the photo (a spotlight's foot), leave that part calm and plain.
 2. Put it in `skins/toolshed/photos/`. `components/ly/pr-photos.ts` lists the files that exist at build time, so nothing else changes.
 3. Build and release a new version, and check that the file count stays at 300 or fewer.
 
@@ -70,7 +67,7 @@ To drop a photo, delete its file and release: the slot shows its fallback. A slo
 | Bag drawer (the lines, the receipt, Checkout and View bag, Often added) | `components/ly/shell/LyBagDrawer.vue` |
 | Footer (the shop's name and its line, Visit, Shop, Contact; the Theme row; the legal row) | `components/ly/shell/LyFooter.vue` |
 | Wordmark | `components/ly/LyLogo.vue` |
-| Home (hero, the shop in numbers with About, the collections people order most, How ordering works, the courier's numbers with the offer card and the ways, gallery, Today's selection, photo band, marquee, journal) | `components/ly/home/ (LyHome.vue and sections/)`, inside `pages/products/StorefrontPageProducts.vue` |
+| Home (Toolshed: the rounded photo hero, the departments in two rows, the pickup / delivery / payment cards, the deals and new-in carousels, kit or bare tool tabs, the department spotlights, brands and guides) | `components/ly/home/LyHome.vue` and `components/ly/depot/home/` (one component per section; the order is the skin's `home`), inside `pages/products/StorefrontPageProducts.vue` |
 | Photo slots and drawings | `components/ly/LyPhoto.vue`, `LyCuts.vue`, `LyArt.vue`, `pr-photos.ts` |
 | Shared data and layers (the collections and catalogue read once, the shop's facts, one layer open at a time) | `components/ly/pr.ts` |
 | Words in circles (the `−%` roundel, the deals panel's "Save") fitted again when the window changes size | `components/ly/pr-fit.ts` |
@@ -101,7 +98,7 @@ Every page's markup is Toolshed's own; the scripts underneath are Selldone's and
 | `style/ly-sd.scss` | the parts Toolshed borrows, in its dress: Kalio's address sheet (map on or off), Selldone's payment window, the scrim under the sheets |
 | `style/storefront.scss` and the shared `kalio-*.scss` / `bakini-*.scss` it loads | the Kalio base's skin for Selldone's own components; their `--bk-act*` colours follow the palette, so Vuetify's primary follows it too |
 
-All of them are loaded from `StorefrontApp.vue`: `storefront.scss` first, then `toolshed-theme.scss`, the generated files, `toolshed-sd.scss`, and `toolshed-layout.scss` last. Every Toolshed component wraps its markup in an element with the class `pr`, so these rules never touch Selldone's or Vuetify's parts outside it.
+All of them are loaded from `StorefrontApp.vue`: `storefront.scss` first, then `toolshed-theme.scss`, the generated files, `depot-sd.scss`, and `toolshed-layout.scss` last. Every Toolshed component wraps its markup in an element with the class `pr`, so these rules never touch Selldone's or Vuetify's parts outside it.
 
 ## Languages
 
@@ -110,24 +107,24 @@ Every word Toolshed writes goes through `t("key", "English")` (`components/kalio
 | File | Holds |
 | --- | --- |
 | `components/kalio/i18n/base/<code>.ts` | the shared Kalio words (bag, checkout, account, compare, theme…), the same in every Kalio-family Layout |
-| `components/kalio/i18n/toolshed.<code>.ts` | Toolshed's own words: `ly.*` |
+| `components/kalio/i18n/depot.<code>.ts` | Toolshed's own words: `ly.*` |
 | `components/kalio/i18n/bakini.<code>.ts` | the `bakini.*` words the shared Kalio and Bakini code still uses |
 | `components/kalio/i18n/lang-<code>.ts` | merges the three; loaded only when a visitor picks that language |
 | `components/kalio/i18n/index.ts` | `EN` (English, bundled) and `LOADERS`, the list of other languages Toolshed knows |
 
 Toolshed ships English and Arabic (`ar`, right to left: the whole page mirrors). The visitor picks one from the language and currency pill in the top bar (the phone menu's "Language & currency" row); the list is the shop's own languages (Selldone dashboard › Shop › Languages).
 
-On the dev server only, `localStorage["toolshed-dev-languages"] = "ar"` offers Arabic in your own browser even when the shop sells in English only, so you can see the Arabic pages before you switch the language on in the shop. The production build ignores it.
+On the dev server only, `localStorage["depot-dev-languages"] = "ar"` offers Arabic in your own browser even when the shop sells in English only, so you can see the Arabic pages before you switch the language on in the shop. The production build ignores it.
 
-To change a word: edit the English at the call site, and the same key's value in `ly.en.ts` and in each `toolshed.<code>.ts` (a `bakini.*` word lives in `bakini.en.ts` and `bakini.<code>.ts`; a shared Kalio word, one without a prefix such as `theme.title`, in `base/en.ts` and `base/<code>.ts`).
+To change a word: edit the English at the call site, and the same key's value in `ly.en.ts` and in each `depot.<code>.ts` (a `bakini.*` word lives in `bakini.en.ts` and `bakini.<code>.ts`; a shared Kalio word, one without a prefix such as `theme.title`, in `base/en.ts` and `base/<code>.ts`).
 
 To add a language your shop offers:
 
-1. Copy `ly.en.ts` to `toolshed.<code>.ts` and `bakini.en.ts` to `bakini.<code>.ts`, and translate every value (keep `{n}`, `{shop}` and the other `{…}` words; plural keys end in `.one` / `.other`, and a language with more forms adds `.zero`, `.two`, `.few`, `.many`).
+1. Copy `ly.en.ts` to `depot.<code>.ts` and `bakini.en.ts` to `bakini.<code>.ts`, and translate every value (keep `{n}`, `{shop}` and the other `{…}` words; plural keys end in `.one` / `.other`, and a language with more forms adds `.zero`, `.two`, `.few`, `.many`).
 2. Translate `base/en.ts` into `base/<code>.ts` the same way.
 3. Copy `lang-ar.ts` to `lang-<code>.ts` and change its three imports.
 4. Add one line to `LOADERS` in `index.ts`, next to `ar: () => import("./lang-ar")`.
-5. Build and check every page in that language. A word still in English is a string that is not wrapped in `t()` yet: wrap it with a new `toolshed.…` key.
+5. Build and check every page in that language. A word still in English is a string that is not wrapped in `t()` yet: wrap it with a new `depot.…` key.
 
 The words the shop writes (product names, collections, units, pros, spec, articles) are the shop's data: translate them in the Selldone dashboard.
 

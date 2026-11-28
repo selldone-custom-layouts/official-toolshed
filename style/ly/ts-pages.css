@@ -78,7 +78,7 @@ html[dir="rtl"] .ly .sh-arrow .i, html[dir="rtl"] .ly .sh-way-go .i, html[dir="r
 .ly .sh-spot-ph { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 520px; overflow: hidden; border-radius: var(--ly-r-pn); background: #1b2230; color: #ffffff; }
 .ly .sh-spot-ph > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
 .ly .sh-spot-ph:hover > img { filter: brightness(1.06); }
-.ly .sh-spot-t { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; padding: 80px 28px 28px; background: linear-gradient(to top, rgba(12, 16, 24, .86), rgba(12, 16, 24, .6) 55%, rgba(12, 16, 24, 0)); }
+.ly .sh-spot-t { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; border-radius: var(--ly-r-pn); padding: 80px 28px 28px; background: linear-gradient(to top, rgba(12, 16, 24, .86), rgba(12, 16, 24, .6) 55%, rgba(12, 16, 24, 0)); }
 .ly .sh-spot-t b { font: 800 clamp(26px, 2.4vw, 34px)/1.1 var(--ly-serif); letter-spacing: -.02em; color: #ffffff; }
 .ly .sh-spot-t small { max-width: 52ch; font-size: 14.5px; line-height: 1.5; color: #eef2f8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .ly .sh-spot-t .btn { margin-top: 6px; }
@@ -209,13 +209,13 @@ html[dir="rtl"] .ly .sh-arrow .i, html[dir="rtl"] .ly .sh-way-go .i, html[dir="r
 .ly-listing .lst .grid .pc { min-width: 0; }
 .ly-listing .sort-btn { border-radius: 999px; }
 .ly-listing .chip.on { border-radius: 999px; background: var(--ly-plate); color: var(--ly-act-text); }
-.ly .sh-dealband { background: var(--sh-deep); color: var(--sh-on-dark); margin: 4px 0 18px; }
+.ly .sh-dealband { background: var(--sh-soft); color: var(--ly-ink); margin: 4px 0 18px; }
 .ly .sh-dealband-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding-block: 28px; }
-.ly .sh-dealband .sh-kick { color: var(--sh-hi); }
-.ly .sh-dealband h2 { font-size: clamp(30px, 3vw, 40px); margin: 6px 0; color: var(--sh-on-dark); }
-.ly .sh-dealband p { color: var(--ly-dark-muted); }
+.ly .sh-dealband .sh-kick { color: var(--ly-act-text); }
+.ly .sh-dealband h2 { font-size: clamp(30px, 3vw, 40px); margin: 6px 0; color: var(--ly-ink); }
+.ly .sh-dealband p { color: var(--ly-ink); }
 .ly .sh-dealband-p { display: flex; gap: 12px; }
-.ly .sh-dealband-p a { display: grid; gap: 6px; justify-items: center; width: 120px; color: var(--sh-on-dark); }
+.ly .sh-dealband-p a { display: grid; gap: 6px; justify-items: center; width: 120px; color: var(--ly-act-text); }
 .ly .sh-dealband-p .sh-pic { width: 120px; }
 .ly .sh-dealband-p b { font: 800 18px/1 var(--ly-serif); }
 @media (max-width: 1300px) { .ly-listing .lst .grid { --ly-cols: 4; } }
@@ -338,7 +338,7 @@ html[dir="rtl"] .ly .sh-arrow .i, html[dir="rtl"] .ly .sh-way-go .i, html[dir="r
 .ly .sh-art-h .art-m { margin-top: 6px; color: var(--ly-muted); }
 .ly .sh-artl { padding-top: 22px; }
 .ly .sh-artl .art-cov { margin: 0 0 6px; max-width: 1040px; aspect-ratio: 2 / 1; border-radius: var(--ly-r-pn); overflow: hidden; background: var(--ly-plate); }
-.ly .sh-artl .art-cov figcaption { position: absolute; inset-inline-start: 0; bottom: 0; max-width: 100%; padding: 8px 14px; background: color-mix(in oklab, var(--ly-dark) 86%, transparent); color: var(--sh-on-dark); font-size: 13.5px; border-start-end-radius: var(--ly-r-in); }
+.ly .sh-artl .art-cov figcaption { position: absolute; inset-inline-start: 0; bottom: 0; max-width: 100%; padding: 8px 14px; background: color-mix(in oklab, var(--ly-dark) 86%, transparent); color: var(--ly-dark-ink); font-size: 13.5px; border-start-end-radius: var(--ly-r-in); }
 .ly .sh-artl .art-col { margin-inline: 0; max-width: 760px; padding-top: 28px; }
 .ly .sh-artl .art-body h2, .ly .sh-artl .art-body h3 { font-family: var(--ly-serif); font-weight: 800; font-size: clamp(22px, 2vw, 26px); }
 .ly .sh-artl .art-body figure { margin: 1.4em 0; }
@@ -422,3 +422,14 @@ html[dir="rtl"] .ly .sh-arrow .i, html[dir="rtl"] .ly .sh-way-go .i, html[dir="r
   .ly .sh-hero-c::-webkit-scrollbar { display: none; }
   .ly .sh-hero-a .btn { flex: 1 1 auto; }
 }
+/* dark mode: the departments' round plates take the light neutral the product plates use (the photos are cut-outs) */
+html.ly-dark .ly .sh-dc .sh-plate { background: var(--sh-plate); }
+/* the filter sidebar's choices as soft pills (design toolshed.js listing(): a pill filter panel); the tick stays inside
+   the pill, a chosen pill takes the family plate and bold words */
+.ly .fp .fg-body:has(> .fg-row) { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.ly .fp .fg-body:has(> .fg-row) > :not(.fg-row) { flex-basis: 100%; }
+.ly .fp .fg-row .ck-l { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 8px; border-radius: 999px; background: var(--sh-soft); color: var(--ly-ink); cursor: pointer; }
+.ly .fp .fg-row .ck-l:hover { background: var(--ly-plate); }
+.ly .fp .fg-row .ck-l:has(input:checked) { background: var(--ly-plate); color: var(--ly-act-text); }
+.ly .fp .fg-row .ck-l:has(input:checked) .ck-t { font-weight: 800; }
+.ly .fp-top { border-bottom-width: 1px; border-color: var(--ly-line); }
