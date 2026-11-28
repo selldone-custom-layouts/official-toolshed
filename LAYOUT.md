@@ -11,7 +11,7 @@
 | Dev server | port **9181**, shop `toolino-Nz2AovCw` (`.env`); `npm run serve` (launch entry `toolshed-layout`) |
 | Skin | Workwear blue, Shed teal, Rust, Graphite (brand `workwear`), Manrope over Nunito Sans, radius 20 / 12 px, sentence case, basket word "cart" |
 | Domain | toolshed.selldone.shop (Selldone domain id 1286; Cloudflare A + TXT made by script; the domain's home is the shop page) |
-| Layout id | (after the first upload) |
+| Layout id | **56** (domain toolshed.selldone.shop, id 1286: pinned to the exact version, mode private; the shop's default untouched; the domain's home is the shop page; custom loading screen from `scripts/loading/config.json`) |
 
 ## What makes it Toolshed
 
@@ -60,9 +60,11 @@ or bare tool, batteries that fit, a department's filters from its products' own 
 
 <!-- CHECKS:START -->
 28 Nov 2026, dev (http://localhost:9181): the full fast-check suite TOTAL 0 after fixes (ring, card-edge, corner, circle, contrast, cart, currency, box, i18n, text-col, shape, underline, variant; the first run found the theme switcher's note and the deals band on the light footer and band, the spotlight scrim's square corners, a ring on a hovered card around a focused Compare tick, and a spec key read as an English word); hover-contrast-check TOTAL 0 on 7 pages, light and dark.
+28 Nov 2026, 1.0.0 live on toolshed.selldone.shop: the full fast-check suite TOTAL 0 (ring, card-edge, corner, circle, contrast, cart, currency, box, i18n, text-col, shape, underline, variant; 1440, 1024, 820 and 390, light and dark, every palette and the custom colours, Arabic).
 <!-- CHECKS:END -->
 
 ## Releases
 
 | Version | Date | Layout | Deploy | What |
 | --- | --- | --- | --- | --- |
+| 1.0.0 | 2026-11-28 | 56 | 848 | First release: the Toolshed header (utility strip with the pickup point, Departments sheet, rounded search, Cart pill, department row with Deals and Guides), light footer with help cards, soft cards with one key spec and a full-width Add, the home (rounded photo hero with department chips, departments in two rows, pickup / delivery / cash on delivery cards, deals and new-in carousels, kit or bare tabs, two department spotlights, brands, guides), pill filters, brands, pickup point and delivery pages, English and Arabic. Production bundle check OK; server copy verified; pinned on toolshed.selldone.shop only |

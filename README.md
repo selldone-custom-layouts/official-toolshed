@@ -76,7 +76,10 @@ Take them from the live shop once it is pinned: `node --use-system-ca scripts/do
 Every check runs one browser at a time against the shop, at 1440px, 1024px and 390px, dark and light, every palette and the custom colours #ffff00, #00ffff and #111111, and Arabic (right to left). Each is delivered at **TOTAL 0**.
 
 <!-- TESTS:START -->
-Not released yet. Before the first upload: `scripts/release.sh` step 5b (the production bundle through the live shop's own HTML). After the pin: the full suite on the live domain (`scripts/run-checks.sh https://toolshed.selldone.shop <logs>`, or the fast runner with `scripts/fast-checks.config.mjs`) and the guest checkout walk (`scripts/checkout-walk.mjs`).
+| Version | Where | Result |
+| --- | --- | --- |
+| 1.0.0 | before the upload | `scripts/release.sh` step 5b: the production bundle through the live shop's own HTML (home, a department, a product, the journal, a post, the bag, the checkout): PROD-CHECK OK; 285 files |
+| 1.0.0 | toolshed.selldone.shop | the full fast-check suite TOTAL 0 (ring, card-edge, corner, circle, contrast, cart, currency, box, i18n, text-col, shape, underline, variant), hover-contrast-check TOTAL 0 on 7 pages light and dark, cart-line-check TOTAL 0 at 390 and 360 |
 <!-- TESTS:END -->
 
 ## Photos
