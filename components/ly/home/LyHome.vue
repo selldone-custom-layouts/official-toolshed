@@ -26,6 +26,14 @@ import SelectionSection from "./sections/SelectionSection.vue";
 import PhotoBand from "./sections/PhotoBand.vue";
 import MarqueeSection from "./sections/MarqueeSection.vue";
 import JournalSection from "./sections/JournalSection.vue";
+import TsHero from "../toolshed/home/TsHero.vue";
+import TsDepts from "../toolshed/home/TsDepts.vue";
+import TsWays from "../toolshed/home/TsWays.vue";
+import TsRow from "../toolshed/home/TsRow.vue";
+import TsKitBare from "../toolshed/home/TsKitBare.vue";
+import TsSpots from "../toolshed/home/TsSpots.vue";
+import TsBrands from "../toolshed/home/TsBrands.vue";
+import TsGuides from "../toolshed/home/TsGuides.vue";
 
 /* section id (sections.json) -> its component; the variant is a prop the component draws */
 const REGISTRY = {
@@ -40,6 +48,16 @@ const REGISTRY = {
   photoband: PhotoBand,
   marquee: MarqueeSection,
   journal: JournalSection,
+  /* Toolshed: the home and yard hardware store's home (components/ly/toolshed/home/) */
+  "ts-hero": TsHero,
+  "ts-depts": TsDepts,
+  "ts-ways": TsWays,
+  "ts-deals": TsRow,
+  "ts-kitbare": TsKitBare,
+  "ts-spots": TsSpots,
+  "ts-new": TsRow,
+  "ts-brands": TsBrands,
+  "ts-guides": TsGuides,
 };
 
 export default {

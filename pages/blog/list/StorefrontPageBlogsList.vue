@@ -10,7 +10,16 @@
 -->
 <template>
   <div class="ly ly-journal">
-    <ly-pt :crumbs="crumbs" :lead="lede" :title="heading" art="whisk" art2="cookie" cls="compact" />
+    <!-- Toolshed (from Depot): the breadcrumb and the journal's head ("Guides", or the topic, tag, author or search it is narrowed to) -->
+    <div class="wrap sh-lwrap">
+      <nav :aria-label="t('ts.ls.crumbs', 'Breadcrumb')" class="sh-crumbs">
+        <router-link :to="{ path: '/' }">{{ t("ts.ls.home", "Home") }}</router-link><ly-icon cls="sep" name="right" /><span aria-current="page">{{ t("ts.ftr.guides", "Guides") }}</span>
+      </nav>
+      <div class="sh-lhead plain">
+        <h1 class="sh-lh1"><bdi>{{ filtered ? heading : t("ts.ftr.guides", "Guides") }}</bdi></h1>
+        <p class="sh-ld">{{ filtered ? lede : t("ts.art.about", "Guides from the shop: choosing, using and caring for your tools.") }}</p>
+      </div>
+    </div>
     <section :aria-label="t('ly.rd.posts', 'Posts')" class="sec-s">
       <div class="wrap">
         <article v-if="feature" class="bf">

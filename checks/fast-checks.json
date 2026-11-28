@@ -78,14 +78,49 @@
   },
   "home_sections": [
     {
-      "section": "hero",
-      "variant": "split",
+      "section": "ts-hero",
+      "variant": "rounded",
       "band": false
     },
     {
-      "section": "journal",
-      "variant": "photo",
-      "band": true
+      "section": "ts-depts",
+      "variant": "plates",
+      "band": false
+    },
+    {
+      "section": "ts-ways",
+      "variant": "cards",
+      "band": false
+    },
+    {
+      "section": "ts-deals",
+      "variant": "deals",
+      "band": false
+    },
+    {
+      "section": "ts-kitbare",
+      "variant": "tabs",
+      "band": false
+    },
+    {
+      "section": "ts-spots",
+      "variant": "two",
+      "band": false
+    },
+    {
+      "section": "ts-new",
+      "variant": "new",
+      "band": false
+    },
+    {
+      "section": "ts-brands",
+      "variant": "tiles",
+      "band": false
+    },
+    {
+      "section": "ts-guides",
+      "variant": "magazine",
+      "band": false
     }
   ],
   "photo_slots": [

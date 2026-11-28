@@ -1,0 +1,274 @@
+/* Toolshed (the friendly home and yard hardware store): the shell and the cards. Design: toolino-design/designs/toolshed.js.
+   Every colour is the family's (one seed per palette): --ly-act the brand, --ly-band / --ly-plate the tints; the
+   product plate is the family's lightest tint in light and a light neutral in dark (photos are cut-outs on white).
+   One shape language: circle, --ly-r-pn panels (20 px), --ly-r-in parts (12 px). Manrope over Nunito Sans, sentence
+   case. No underlines, flat buttons, hover = colour only (never the words' colour on a coloured card), focus = one
+   inset ring. */
+
+.ly { --sh-plate: color-mix(in oklab, var(--ly-band) 55%, #ffffff); --sh-soft: var(--ly-band); --ly-btn-weight: 800; --ly-btn-size: 14.5px; --ly-btn-track: 0; --ly-r-btn: 999px; }
+/* buttons speak in sentence case (the base sets them in capitals) */
+.btn:is(.ly,.ly *) { text-transform: none; }
+/* dark mode: the product plate is a light neutral (the photos are cut-outs on white) */
+html.ly-dark .ly, html.ly-dark.ly { --sh-plate: color-mix(in oklab, var(--ly-tint2) 8%, #eeeeee); --sh-soft: color-mix(in oklab, var(--ly-paper) 88%, var(--ly-act)); }
+
+/* ── type and small parts ── */
+.ly .sh-kick { display: inline-flex; align-items: center; gap: 6px; font: 800 13px/1.2 var(--ly-sans); letter-spacing: .02em; color: var(--ly-act-text); }
+.ly .sh-kick .i { width: 16px; height: 16px; }
+.ly .sh-pic { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--ly-r-in); background: var(--sh-plate); padding: 8px; }
+.ly .sh-pic img { width: 100%; height: 100%; object-fit: contain; }
+.ly .sh-plate { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: var(--ly-r-pn); background: var(--sh-plate); padding: 12%; }
+.ly .sh-plate img { width: 100%; height: 100%; object-fit: contain; }
+.ly .sh-plate.sm { border-radius: var(--ly-r-in); padding: 6px; }
+.ly .sh-disc { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ly-paper); color: var(--ly-act-text); flex: none; }
+.ly .sh-disc .i { width: 22px; height: 22px; }
+.ly .brand-plate { display: inline-flex; align-items: center; min-height: 24px; max-width: 100%; padding: 0 10px; border-radius: 999px; background: var(--ly-plate); color: var(--ly-act-text); font: 800 12px/1 var(--ly-sans); letter-spacing: .04em; text-transform: uppercase; }
+.ly a.brand-plate:hover { background: var(--ly-act); color: var(--ly-act-on); }
+.ly .sh-sku { font: 500 12px/1.3 var(--ly-sans); color: var(--ly-muted); }
+.ly .sh-stock { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 12.5px; }
+.ly .sh-stock .i { width: 15px; height: 15px; }
+.ly .sh-stock.in { color: var(--ly-act-text); }
+.ly .sh-stock.low { color: var(--ly-ink); }
+.ly .sh-stock.out { color: var(--ly-muted); }
+.ly .sh-kit { padding: 2px 9px; border-radius: 999px; background: var(--ly-plate); color: var(--ly-act-text); font-weight: 800; font-size: 11.5px; }
+.ly .sh-off { display: inline-flex; align-items: center; gap: 4px; color: var(--ly-act-text); font-weight: 800; font-size: 13px; }
+.ly .sh-off .i { width: 14px; height: 14px; }
+.ly .sh-off.sm { font-size: 12px; }
+.ly .sh-flag { font: 800 12.5px var(--ly-sans); color: var(--ly-act-text); }
+.ly .sh-flag.sh-flag-m { color: var(--ly-muted); }
+.ly .sh-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; background: var(--ly-paper); color: var(--ly-ink); box-shadow: inset 0 0 0 1px var(--ly-line-2); font: 700 14px/1.2 var(--ly-sans); white-space: nowrap; }
+.ly .sh-chip:hover { background: var(--ly-plate); color: var(--ly-act-text); }
+.ly .sh-more { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--ly-line-2); color: var(--ly-ink); font: 700 14px/1 var(--ly-sans); white-space: nowrap; flex: none; }
+.ly .sh-more:hover { background: var(--ly-plate); color: var(--ly-act-text); }
+.ly .btn.sh-btn-o { background: var(--ly-paper); color: var(--ly-act-text); box-shadow: inset 0 0 0 1.5px var(--ly-act); }
+.ly .btn.sh-btn-o:hover { background: var(--ly-plate); color: var(--ly-act-text); }
+.ly .btn.sh-btn-w { background: #ffffff; color: #1d2433; }
+.ly .btn.sh-btn-w:hover { background: #eef2f8; color: #1d2433; }
+
+/* the price, written plainly */
+.ly .sh-money { font: 800 19px/1.1 var(--ly-serif); color: var(--ly-ink); letter-spacing: -.01em; white-space: nowrap; }
+.ly .sh-pr { display: flex; align-items: baseline; gap: 6px 8px; flex-wrap: wrap; }
+.ly .sh-pr .was { color: var(--ly-muted); font-size: 13.5px; }
+.ly .sh-pr.sm .sh-money { font-size: 17px; }
+.ly .sh-pr.lg .sh-money { font-size: 34px; }
+.ly .sh-save { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--ly-plate); color: var(--ly-act-text); font: 800 12px/1 var(--ly-sans); }
+
+/* ── the utility strip ── */
+.ly .sh-util { background: var(--sh-soft); color: var(--ly-ink); font: 600 13px/1.2 var(--ly-sans); position: relative; z-index: 52; }
+.ly .sh-util-in { display: flex; align-items: center; justify-content: space-between; min-height: 38px; gap: 16px; }
+.ly .sh-perks { display: flex; gap: 20px; min-width: 0; }
+.ly .sh-perks li, .ly .sh-util-r a, .ly .sh-perks .sh-pk { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; min-width: 0; }
+.ly .sh-perks .sh-pk { color: var(--ly-ink); }
+.ly .sh-perks .sh-pk b { font-weight: 800; color: var(--ly-act-text); }
+.ly .sh-perks .sh-pk:hover b { color: var(--ly-ink); }
+.ly .sh-perks span { overflow: hidden; text-overflow: ellipsis; }
+.ly .sh-util .i { width: 16px; height: 16px; color: var(--ly-act-text); flex: none; }
+.ly .sh-util-r { display: flex; align-items: center; gap: 18px; }
+.ly .sh-util-r a { color: var(--ly-ink); }
+.ly .sh-util-r a:hover, .ly .sh-region:hover { color: var(--ly-act-text); }
+.ly .sh-region { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; color: var(--ly-ink); font: inherit; }
+.ly .sh-region .chev { width: 14px; height: 14px; }
+
+/* ── the header ── */
+.ly .sh-head { border-bottom: 0; box-shadow: 0 1px 0 var(--ly-line); }
+.ly .sh-head-in { display: flex; align-items: center; gap: 14px; min-height: 76px; }
+.ly .sh-head .menu-btn { display: none; }
+.ly .sh-ib { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ly-hdr-ink); flex: none; }
+.ly .sh-ib:hover { background: var(--ly-plate); color: var(--ly-act-text); }
+.ly .sh-ib .i { width: 22px; height: 22px; }
+.ly .sh-logo { display: inline-flex; align-items: center; gap: 10px; flex: none; color: var(--ly-hdr-ink); }
+.ly .sh-logo:hover { color: var(--ly-hdr-ink); }
+.ly .sh-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ly-act); color: var(--ly-act-on); flex: none; }
+.ly .sh-mark .i { width: 22px; height: 22px; }
+.ly .sh-logo .wm, .ly .sh-logo .ly-logo { color: inherit; }
+.ly .sh-deptbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ly-plate); color: var(--ly-act-text); font: 800 14.5px/1 var(--ly-sans); flex: none; }
+.ly .sh-deptbtn:hover, .ly .sh-deptbtn[aria-expanded="true"] { background: var(--ly-act); color: var(--ly-act-on); }
+.ly .sh-deptbtn .i { width: 18px; height: 18px; }
+.ly .sh-search { position: relative; flex: 1; max-width: 720px; margin-inline: 6px; }
+.ly .sh-sf { display: flex; align-items: center; gap: 4px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--ly-line-2); background: var(--ly-paper); padding: 4px; }
+.ly .sh-sf:focus-within { box-shadow: inset 0 0 0 2px var(--ly-act); }
+.ly .sh-sf .sh-sic { width: 20px; height: 20px; margin-inline-start: 12px; color: var(--ly-muted); flex: none; }
+.ly .sh-sf input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 8px; min-height: 40px; font-size: 15px; color: var(--ly-ink); }
+.ly .sh-sf input::placeholder { color: var(--ly-muted); opacity: 1; }
+.ly .sh-sf input:focus-visible { box-shadow: none; }
+.ly .sh-sf input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.ly .sh-sgo { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--ly-act); color: var(--ly-act-on); font: 800 14px/1 var(--ly-sans); }
+.ly .sh-sgo:hover { background: var(--ly-act-deep); color: var(--ly-act-on); }
+.ly .sh-sgo .i { display: none; width: 18px; height: 18px; }
+.ly .sh-sout { position: absolute; inset-inline: 0; top: calc(100% + 8px); z-index: 70; padding: 10px; background: var(--ly-paper); color: var(--ly-ink); border-radius: var(--ly-r-pn); box-shadow: 0 24px 50px rgba(0, 0, 0, .16), inset 0 0 0 1px var(--ly-line); }
+.ly .sh-sout .srch-list { grid-template-columns: 1fr; gap: 2px; }
+.ly .sh-sout .srch-list .th { background: var(--sh-plate); }
+.ly .sh-sout .srch-list a.hl { background: var(--ly-band); }
+.ly .sh-sout .srch-list .money { font-weight: 800; white-space: nowrap; }
+.ly .sh-sout .srch-hint { padding: 8px; }
+.ly .sh-sout .srch-all { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding: 10px 8px 4px; border-top: 1px solid var(--ly-line); font-weight: 700; color: var(--ly-act-text); }
+.ly .sh-sout .srch-all .i { width: 16px; height: 16px; }
+.ly .sh-cart { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--ly-act); color: var(--ly-act-on); font: 800 14.5px/1 var(--ly-sans); flex: none; }
+.ly .sh-cart:hover { background: var(--ly-act-deep); color: var(--ly-act-on); }
+.ly .sh-cart-i { position: relative; display: grid; place-items: center; width: 24px; height: 24px; }
+.ly .sh-cart-i .i { width: 22px; height: 22px; }
+.ly .sh-cart .count { top: -9px; inset-inline-end: -10px; background: var(--ly-paper); color: var(--ly-act-text); box-shadow: 0 0 0 2px var(--ly-act); }
+
+/* the department row */
+.ly .sh-nav { position: relative; border-top: 1px solid var(--ly-line); }
+.ly .sh-nav-in { display: flex; align-items: center; gap: 6px; min-height: 50px; }
+.ly .sh-depts { display: flex; flex-wrap: wrap; height: 36px; gap: 2px; overflow: hidden; flex: 0 1 auto; min-width: 0; margin-inline-start: -10px; }
+.ly .sh-depts a, .ly .sh-moreb { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px; border-radius: 999px; font: 700 14px/1 var(--ly-sans); white-space: nowrap; color: var(--ly-hdr-ink); }
+.ly .sh-depts a:hover, .ly .sh-depts a[aria-current="page"], .ly .sh-moreb:hover, .ly .sh-moreb[aria-expanded="true"] { background: var(--ly-plate); color: var(--ly-act-text); }
+.ly .sh-moreb { flex: none; }
+.ly .sh-moreb .chev { width: 14px; height: 14px; }
+.ly .sh-nav-sp { flex: 1; }
+.ly .sh-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: 999px; font: 800 14px/1 var(--ly-sans); background: var(--ly-plate); color: var(--ly-act-text); white-space: nowrap; flex: none; }
+.ly .sh-pill:hover { background: var(--ly-act); color: var(--ly-act-on); }
+.ly .sh-pill .i { width: 16px; height: 16px; }
+.ly .sh-pill.deals { background: var(--ly-act); color: var(--ly-act-on); }
+.ly .sh-pill.deals:hover { background: var(--ly-act-deep); color: var(--ly-act-on); }
+
+/* the departments sheet (Shop all) */
+.ly .sh-nav .dd { position: absolute; inset-inline: 0; top: 100%; width: auto; padding: 0; margin: 0; background: transparent; border: 0; box-shadow: none; display: block; z-index: 60; }
+.ly .sh-nav .dd::before { display: none; }
+.ly .sh-mega-in { background: var(--ly-paper); color: var(--ly-ink); border-radius: var(--ly-r-pn); box-shadow: 0 24px 50px rgba(0, 0, 0, .16), inset 0 0 0 1px var(--ly-line); display: grid; grid-template-columns: 300px minmax(0, 1fr); padding-inline: 0; max-width: calc(var(--ly-wrap) - 2 * var(--ly-gut)); overflow: hidden; }
+.ly .sh-mega-l { padding: 10px; border-inline-end: 1px solid var(--ly-line); }
+.ly .sh-mega-l button { display: grid; grid-template-columns: 38px 1fr 16px; gap: 10px; align-items: center; width: 100%; padding: 6px 10px; border-radius: var(--ly-r-in); text-align: start; font-weight: 700; font-size: 14.5px; color: var(--ly-ink); }
+.ly .sh-mega-l .sh-pic { width: 38px; padding: 3px; border-radius: 50%; }
+.ly .sh-mega-l .chev { width: 16px; height: 16px; color: var(--ly-muted); }
+.ly .sh-mega-l button[aria-pressed="true"], .ly .sh-mega-l button:hover { background: var(--ly-plate); color: var(--ly-act-text); }
+.ly .sh-mega-r { padding: 20px 24px; display: grid; gap: 18px; align-content: start; }
+.ly .sh-mega-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ly .sh-mega-t { font: 800 24px/1.15 var(--ly-serif); letter-spacing: -.01em; }
+.ly .sh-mega-q { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ly .sh-mega-k { font: 800 12.5px/1.3 var(--ly-sans); color: var(--ly-muted); margin-bottom: 6px; }
+.ly .sh-mega-q a { display: block; padding: 3px 0; font-size: 14px; line-height: 1.35; }
+.ly .sh-mega-p { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ly .sh-mega-p a { display: grid; gap: 4px; font-size: 13px; line-height: 1.3; align-content: start; }
+.ly .sh-mega-pt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ly .sh-mega-p b { font-weight: 800; color: var(--ly-ink); }
+
+/* the phone menu */
+.ly .sh-menu-top { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 24px 4px; }
+.ly .sh-menu-h { font: 800 13px/1.4 var(--ly-sans); color: var(--ly-muted); padding: 18px 24px 6px; }
+.ly .sh-menu .pn-list a { font: 700 16px/1.3 var(--ly-sans); }
+.ly .sh-menu .pn-list .th { background: var(--sh-plate); }
+.ly .sh-menu-links { padding: 0 12px; }
+.ly .sh-menu-links a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--ly-r-in); font-weight: 700; }
+.ly .sh-menu-links a:hover { background: var(--ly-band); }
+.ly .sh-menu-links .i { width: 20px; height: 20px; color: var(--ly-act-text); }
+.ly .sh-menu-rg { margin: 12px 12px 24px; }
+
+/* ── the footer ── */
+/* the footer is light: the base footer's dark-band names read as the page's own, and the gap above it is the page's
+   paper (a margin showed the app's own ground, a beige strip) */
+.ly.ly-ftrwrap { padding-top: 64px; background: var(--ly-paper); }
+.ly .sh-foot { background: var(--ly-paper); color: var(--ly-ink); box-shadow: 0 -1px 0 var(--ly-line); --ly-dark: var(--ly-paper); --ly-dark-ink: var(--ly-ink); --ly-dark-muted: var(--ly-muted); --ly-dark-line: var(--ly-line); --ly-dark-line-2: var(--ly-line-2); }
+.ly .sh-foot .dts-in .ts-row { --ts-swatch-edge: rgba(0, 0, 0, .2); --ts-ring: var(--ly-ink); }
+.ly .sh-foot-help { background: var(--sh-soft); }
+.ly .sh-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; padding-block: 22px; }
+.ly .sh-help a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 18px; gap: 12px; align-items: center; min-height: 68px; padding: 10px 16px; border-radius: var(--ly-r-pn); background: var(--ly-paper); color: var(--ly-ink); }
+.ly .sh-help a:hover { box-shadow: inset 0 0 0 1.5px var(--ly-act); }
+.ly .sh-help a:hover b { color: var(--ly-act-text); }
+.ly .sh-help .sh-disc { background: var(--ly-plate); }
+.ly .sh-help b { font: 800 15px/1.25 var(--ly-sans); }
+.ly .sh-help .chev { width: 18px; height: 18px; color: var(--ly-muted); }
+.ly .sh-foot-in { display: grid; grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)); gap: 28px; padding-block: 44px 30px; }
+.ly .sh-foot-brand p { margin-top: 14px; color: var(--ly-muted); font-size: 14px; line-height: 1.6; max-width: 34ch; }
+.ly .sh-foot .sh-logo { color: var(--ly-ink); }
+.ly .sh-foot .ftr-wm { font: var(--ly-wm-style) var(--ly-wm-weight) 28px/1 var(--ly-wm-font); letter-spacing: var(--ly-wm-track); text-transform: lowercase; }
+.ly .sh-foot .ftr-col h3 { font: 800 15px/1.2 var(--ly-sans); color: var(--ly-ink); margin-bottom: 12px; }
+.ly .sh-foot .ftr-l { display: grid; gap: 9px; font-size: 14px; }
+.ly .sh-foot .ftr-l a { color: var(--ly-muted); }
+.ly .sh-foot .ftr-l a:hover { color: var(--ly-act-text); }
+.ly .sh-foot .ftr-bot { background: var(--ly-paper); border-top: 1px solid var(--ly-line); font: 500 13px/1.4 var(--ly-sans); text-transform: none; letter-spacing: 0; color: var(--ly-muted); }
+
+/* ── the soft card ── */
+.ly .pc.sh-card { transition: none; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 14px; border-radius: var(--ly-r-pn); background: var(--ly-paper); box-shadow: inset 0 0 0 1px var(--ly-line); container-type: inline-size; min-width: 0; }
+/* hover = colour only: the card's ring and the name take the colour */
+.ly .pc.sh-card:hover { box-shadow: inset 0 0 0 1.5px var(--ly-act); }
+.ly .pc.sh-card:hover .sh-card-t a { color: var(--ly-act-text); }
+.ly .sh-card-plate { position: relative; }
+.ly .sh-card-plate .sh-pic { border-radius: var(--ly-r-in); padding: 10px; }
+.ly .sh-badge { position: absolute; top: 8px; inset-inline-start: 8px; display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px; background: var(--ly-act); color: var(--ly-act-on); font: 800 12px/1 var(--ly-sans); pointer-events: none; }
+.ly .sh-badge.soft { background: var(--ly-paper); color: var(--ly-act-text); box-shadow: inset 0 0 0 1px var(--ly-line-2); }
+.ly .sh-heart { position: absolute; top: 6px; inset-inline-end: 6px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ly-paper); color: var(--ly-muted); }
+.ly .sh-heart:hover, .ly .sh-heart.on { color: var(--ly-act-text); }
+.ly .sh-heart.on .i { fill: currentColor; }
+.ly .sh-heart .i { width: 19px; height: 19px; }
+.ly .sh-qv { position: absolute; bottom: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ly-paper); color: var(--ly-ink); opacity: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+.ly .sh-card:hover .sh-qv, .ly .sh-qv:focus-visible { opacity: 1; }
+.ly .sh-qv .i { width: 18px; height: 18px; }
+.ly .sh-brand { min-height: 16px; margin-top: 4px; font: 800 11.5px/1.3 var(--ly-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ly-muted); }
+.ly a.sh-brand:hover { color: var(--ly-act-text); }
+.ly .sh-card-t { margin: 0; font: 700 14.5px/1.3 var(--ly-sans); min-height: 2.6em; }
+.ly .sh-card-t a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; color: var(--ly-ink); }
+.ly .sh-card-t a:hover { color: var(--ly-act-text); }
+.ly .sh-spec { min-height: 1.35em; font-size: 12.5px; line-height: 1.35; color: var(--ly-muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.ly .sh-card .sh-pr { min-height: 24px; margin-top: 2px; }
+.ly .sh-add { margin-top: auto; padding-top: 6px; }
+.ly .sh-add .btn, .ly .sh-add .qb { width: 100%; }
+.ly .sh-add .btn { min-height: 42px; }
+.ly .sh-add .qb { justify-content: space-between; }
+.ly .sh-cmp { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; font-weight: 600; align-self: flex-start; cursor: pointer; color: var(--ly-ink); }
+@container (max-width: 190px) { .ly .sh-card .sh-money { font-size: 17px; } .ly .sh-card .sh-save { display: none; } }
+
+/* the horizontal card */
+.ly .sh-hc { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--ly-r-pn); background: var(--ly-paper); color: var(--ly-ink); box-shadow: inset 0 0 0 1px var(--ly-line); container-type: inline-size; }
+.ly .sh-hc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
+.ly .sh-hc-t { margin: 0; font: 700 14px/1.3 var(--ly-sans); min-height: 2.6em; }
+.ly .sh-hc-t a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ly-ink); }
+.ly .sh-hc-t a:hover { color: var(--ly-act-text); }
+.ly .sh-hc-g { display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: 10px; align-items: center; }
+.ly .sh-hc-g .sh-pic { padding: 4px; }
+.ly .sh-hc-i { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; min-width: 0; }
+.ly .sh-hc-add .btn { min-height: 36px; padding: 8px 16px; }
+@container (max-width: 250px) { .ly .sh-hc-g { grid-template-columns: 1fr; } .ly .sh-hc-g .sh-pic { width: 70%; margin-inline: auto; } }
+
+/* the row card (menus) */
+.ly .sh-line { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--ly-line); color: var(--ly-ink); }
+.ly .sh-line:last-child { border-bottom: 0; }
+.ly .sh-line .sh-pic { width: 52px; padding: 3px; }
+.ly .sh-line-b { display: grid; gap: 2px; font-size: 13px; font-weight: 600; line-height: 1.3; min-width: 0; }
+.ly .sh-line-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ly .sh-line:hover .sh-line-t { color: var(--ly-act-text); }
+.ly .sh-line-p { display: flex; gap: 8px; align-items: center; }
+.ly .sh-line-p .sh-money { font-size: 16px; color: var(--ly-act-text); }
+
+/* ── widths ── */
+@media (max-width: 1240px) {
+  .ly .sh-saved { display: none; }
+  .ly .sh-deptbtn span { display: none; }
+  .ly .sh-deptbtn { width: 44px; padding: 0; justify-content: center; }
+}
+@media (max-width: 1100px) {
+  .ly .sh-cart-t { display: none; }
+  .ly .sh-cart { width: 44px; padding: 0; justify-content: center; }
+}
+@media (max-width: 979px) {
+  .ly .sh-hide-sm { display: none !important; }
+  .ly .sh-head .menu-btn { display: inline-grid; margin-inline-start: -10px; }
+  .ly .sh-head-in { min-height: 64px; gap: 8px 8px; flex-wrap: wrap; padding-block: 8px; }
+  .ly .sh-deptbtn { display: none; }
+  .ly .sh-search { order: 5; flex-basis: 100%; max-width: none; margin-inline: 0; }
+  .ly .sh-sgo span { display: none; }
+  .ly .sh-sgo .i { display: block; }
+  .ly .sh-sgo { width: 46px; padding: 0; justify-content: center; }
+  .ly .sh-logo { margin-inline-end: auto; }
+  .ly .sh-mark { width: 34px; height: 34px; }
+  .ly .sh-mark .i { width: 19px; height: 19px; }
+  .ly .sh-nav { display: none; }
+  .ly .sh-perks { gap: 14px; }
+  .ly .sh-foot-in { grid-template-columns: 1fr 1fr; }
+  .ly .sh-foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .ly .sh-util { font-size: 12.5px; }
+  .ly .sh-util-r a { display: none; }
+  .ly .sh-help { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ly .sh-help a { grid-template-columns: 36px minmax(0, 1fr); padding: 10px 12px; }
+  .ly .sh-help .sh-disc { width: 36px; height: 36px; }
+  .ly .sh-help .chev { display: none; }
+  .ly .sh-foot-in { grid-template-columns: 1fr; }
+}
+.ly .sh-foot .ftr-wm { color: var(--ly-ink); }
+/* the card's Add keeps its words at a readable size on a phone (the base shrinks a grid card's button under 760 px) */
+.ly .pc-add.sh-add .btn { font-size: 14px; letter-spacing: 0; padding-inline: 10px; }
+/* the page's ground is the Layout's paper: Selldone paints the app with the shop theme's own background (a beige on
+   Toolino), which showed in the margins above the footer */
+html .v-application:has(.ly-hdrwrap) { background: var(--ly-paper); }

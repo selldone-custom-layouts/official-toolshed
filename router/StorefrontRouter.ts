@@ -74,6 +74,11 @@ const StorefrontPageBlogsView = () =>
     import( "../pages/blog/view/StorefrontPageBlogsView.vue");
 const StorefrontPageBlogsList = () =>
     import( "../pages/blog/list/StorefrontPageBlogsList.vue");
+/* Toolshed (from Depot): the brands page, the pickup point and delivery & returns (components/ly/toolshed/pages/) */
+const TsBrandsPage = () => import("../components/ly/toolshed/pages/TsBrandsPage.vue");
+const TsPickupPage = () => import("../components/ly/toolshed/pages/TsPickupPage.vue");
+const TsDeliveryPage = () => import("../components/ly/toolshed/pages/TsDeliveryPage.vue");
+
 const StorefrontPageFaq = () =>
     import("@app-storefront/pages/faq/StorefrontPageFaq.vue");
 const StorefrontPageOfficialContactUs = () =>
@@ -698,6 +703,11 @@ const routes: IVueRoute[] = [
           },
         ],
       },
+
+      // ⬬⬬⬬⬬⬬⬬⬬⬬ Toolshed (from Depot): brands, pickup point, delivery and returns ⬬⬬⬬⬬⬬⬬⬬⬬
+      { path: "brands", name: "TsBrands", component: TsBrandsPage },
+      { path: "pickup-point", name: "TsPickup", component: TsPickupPage },
+      { path: "help/delivery", name: "TsDelivery", component: TsDeliveryPage },
 
       // ⬬⬬⬬⬬⬬⬬⬬⬬ FAQ ⬬⬬⬬⬬⬬⬬⬬⬬
       {
