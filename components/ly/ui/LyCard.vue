@@ -75,7 +75,7 @@
     <h3 class="pc-t sh-card-t">
       <router-link :to="to"><bdi>{{ product.title }}</bdi></router-link>
     </h3>
-    <span class="sh-spec"><template v-if="spec"><bdi>{{ spec[0] }}</bdi>: <bdi>{{ spec[1] }}</bdi></template></span>
+    <span class="sh-spec" data-shop-text><template v-if="spec"><bdi>{{ spec[0] }}</bdi>: <bdi>{{ spec[1] }}</bdi></template></span>
     <div class="sh-pr">
       <ts-money :amount="pv.now" /><s v-if="pv.was" class="was money">{{ money(pv.was) }}</s>
       <span v-if="pv.off > 0" class="sh-save">{{ t("ts.card.saveAmt", "Save {amount}", { amount: money(pv.save) }) }}</span>
