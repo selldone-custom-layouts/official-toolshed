@@ -13,7 +13,7 @@
           <source v-if="photoSq" :srcset="photoSq" media="(max-width: 560px)" />
           <img :src="photo" alt="" decoding="async" fetchpriority="high" />
         </picture>
-        <span v-else-if="best[0]" class="sh-hero-cut"><img :src="img(best[0])" alt="" /></span>
+        <span v-else-if="best[0]" class="sh-hero-cut"><img :src="img(best[0])" :srcset="pset(best[0])" alt="" sizes="(max-width: 760px) 70vw, 440px" @error="dropSrcset" /></span>
       </router-link>
       <div class="sh-hero-t">
         <span class="sh-kick"><ly-icon name="home" />{{ t("ts.home.heroKick", "Home and yard projects") }}</span>
