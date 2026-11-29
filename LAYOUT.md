@@ -1,4 +1,5 @@
-# Toolshed Home Hardware — release notes
+#. 29 Nov: on GitHub (main 8774aae) and the official catalog entry 24 now binds deploy 857 (published in the admin page after the owner typed the authenticator code) |
+Toolshed Home Hardware — release notes
 
 **Toolshed Home Hardware** (package `toolshed-home-hardware`) is a Layout of the Selldone shop **Toolino** (xapi `toolino-Nz2AovCw`), built for **toolshed.selldone.shop**. It is a skin of the Layout base (see [`BASE.md`](BASE.md)) with its own header, footer, cards and home; the buy flow underneath (bag, checkout, order, account, sign-in, compare) is the base's.
 
